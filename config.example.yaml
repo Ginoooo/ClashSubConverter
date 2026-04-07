@@ -1,0 +1,17 @@
+server:
+  host: 0.0.0.0
+  port: 25500
+
+subscription:
+  default_url: "https://example.com/config?token=replace_me"
+  user_agent: "Clash-verge"
+  timeout_seconds: 15
+  retries: 2
+
+output:
+  write_to_file: false
+  output_path: "./proxy-providers/airport.yaml"
+  fallback_last_success: true
+
+validation:
+  drop_invalid_nodes: true

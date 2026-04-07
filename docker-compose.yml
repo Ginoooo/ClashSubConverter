@@ -1,0 +1,10 @@
+services:
+  clash-subconverter-lite:
+    build: .
+    container_name: clash-subconverter-lite
+    restart: unless-stopped
+    ports:
+      - "25500:25500"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./proxy-providers:/app/proxy-providers

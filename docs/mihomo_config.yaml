@@ -1,0 +1,42 @@
+# config.yaml
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: "0.0.0.0:9090"
+secret: "change-me" # 如果需要密码，填在单引号内
+
+# 这里是自动更新的核心配置
+proxy-providers:
+    MyAirport:
+        type: http
+    # 推荐：订阅地址放在转换服务 config.yaml 的 subscription.default_url 中
+    url: "http://192.168.1.10:25500/sub?target=clash&list=true&insert=false"
+    interval: 43200 # 每43200秒（12小时）自动更新一次订阅
+        path: ./proxy-providers/airport.yaml
+        health-check:
+            enable: true
+            interval: 600
+            url: http://www.gstatic.com/generate_204
+
+# 策略组配置
+proxy-groups:
+  - name: Proxy
+    type: select
+    use:
+      - MyAirport # 引用上面的 provider
+  - name: Final
+    type: select
+    proxies:
+      - Proxy
+      - DIRECT
+
+# 基础分流规则
+rules:
+  # 1. 强制转换服务所在的本地 IP 直连
+  - IP-CIDR,192.168.1.10/32,DIRECT,no-resolve
+  # 2. 强制订阅源域名直连 (防止转换服务抓取时又绕回 Clash)
+  - DOMAIN,example.com,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,Final

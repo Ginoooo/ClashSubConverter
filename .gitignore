@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+proxy-providers/
+config.yaml
+.DS_Store
